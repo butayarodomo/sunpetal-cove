@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SUNPETAL COVE — Echoes of the Seasons</title>
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" aria-label="Sunpetal Cove Gardening Game"></canvas>
+
+    <!-- Top-Left: Seasonal Calendar, Weather, Gold & Energy -->
+    <section id="calendar-card" class="wood-panel">
+      <div class="cal-header">
+        <img id="hud-season-icon" class="pixel-img icon-20" src="./assets/icons/icon_spring.png" alt="Season" />
+        <div class="cal-title-block">
+          <div id="hud-season-label" class="cal-season">SPRING · DAY 1/7</div>
+          <div class="cal-sub">
+            <img id="hud-weather-icon" class="pixel-img icon-14" src="./assets/icons/icon_summer.png" alt="Weather" />
+            <span id="hud-weather-label">Sunny · Yr 1</span>
+          </div>
+        </div>
+        <button id="btn-end-day" class="px-btn mini-btn" title="Sleep at Cottage & Advance Day">End Day</button>
+      </div>
+      <div id="hud-day-strip" class="cal-strip"></div>
+      <div class="cal-stats">
+        <div class="stat-pill">
+          <img class="pixel-img icon-16" src="./assets/icons/icon_coin.png" alt="Gold" />
+          <span id="hud-gold" class="gold-val">180g</span>
+        </div>
+        <div class="stat-pill energy-pill">
+          <img class="pixel-img icon-16" src="./assets/icons/icon_energy.png" alt="Energy" />
+          <div class="energy-bar"><div id="hud-energy-fill" class="energy-fill"></div></div>
+          <span id="hud-energy-text" class="energy-num">100/100</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top-Right: Menu Buttons & Active Village Request -->
+    <section id="quick-actions" class="top-right-dock">
+      <div class="btn-row">
+        <button id="btn-shop" class="px-btn nav-btn">[B] Shop</button>
+        <button id="btn-quests" class="px-btn nav-btn">[J] Quests</button>
+        <button id="btn-almanac" class="px-btn nav-btn">[I] Almanac</button>
+        <button id="btn-mute" class="px-btn nav-btn">[M] Audio</button>
+        <button id="btn-pause" class="px-btn nav-btn">[ESC]</button>
+      </div>
+      <div class="quest-banner wood-panel">
+        <span class="quest-dot"></span>
+        <span id="hud-quest-badge">Awaken the Soil: 0/3 Springroot</span>
+      </div>
+    </section>
+
+    <!-- Center-Top Toast -->
+    <div id="toast-bar"><span id="toast-text">Welcome to Sunpetal Cove!</span></div>
+
+    <!-- Villager Dialogue Banner -->
+    <div id="dialogue-box" class="wood-panel hidden">
+      <img id="dialogue-face" class="pixel-img face-img" src="./assets/characters/faceset_marina.png" alt="Villager" />
+      <div class="dialogue-copy">
+        <div id="dialogue-name" class="dialogue-name">Marina</div>
+        <div id="dialogue-text" class="dialogue-text">Welcome to Sunpetal Cove!</div>
+      </div>
+    </div>
+
+    <!-- Bottom-Left: Tool Hotbar + Seed Inventory -->
+    <section id="bottom-left-dock">
+      <div class="parchment-panel dock-section">
+        <div class="dock-heading">SEED POUCH <span class="key-pill">Q</span></div>
+        <div id="seed-inventory-list" class="chip-grid"></div>
+      </div>
+      <div id="tool-hotbar" class="wood-panel tool-row"></div>
+    </section>
+
+    <!-- Bottom-Right: Harvest Inventory (Always Visible!) -->
+    <section id="harvest-dock" class="parchment-panel">
+      <div class="dock-heading">
+        <span>HARVEST BASKET</span>
+        <span class="harvest-head-right">
+          <span id="harvest-total-value" class="gold-val">0g</span>
+          <button id="btn-sell-all-quick" class="px-btn mini-btn">Ship</button>
+        </span>
+      </div>
+      <div id="harvest-inventory-list" class="chip-grid"></div>
+    </section>
+
+    <!-- Modal Overlay for Shop, Quests, Almanac, Pause -->
+    <div id="modal-backdrop" class="hidden">
+      <div id="modal-card" class="wood-panel">
+        <div class="modal-head">
+          <h2 id="modal-title">Shop</h2>
+          <button id="modal-close" class="px-btn mini-btn">X</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Title Overlay -->
+    <div id="title-overlay">
+      <div class="title-card wood-panel">
+        <div class="title-ribbon">ECHOES OF THE SEASONS</div>
+        <h1 class="title-logo">SUNPETAL COVE</h1>
+        <p class="title-tagline">Restore an overgrown tropical coastal garden, grow 16 seasonal crops, weather island storms, and revive a seaside village.</p>
+        <div class="title-actions">
+          <button id="btn-continue" class="px-btn gold-btn big-btn" style="display:none;">Continue Garden</button>
+          <button id="btn-new-game" class="px-btn big-btn">Start Gardening</button>
+        </div>
+        <div class="title-hints">
+          <span><b>WASD / Arrows</b> Move</span>
+          <span><b>1-5</b> Hoe · Can · Seeds · Basket · Shovel</span>
+          <span><b>SPACE / Click</b> Tend Soil</span>
+          <span><b>Q</b> Cycle Seed · <b>E</b> Interact · <b>B</b> Shop</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
